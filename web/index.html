@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NDR Rescue</title>
+<style>:root{color-scheme:light dark}body{font:15px system-ui;margin:16px}main{display:flex;gap:16px;flex-wrap:wrap}section{flex:1 1 340px}
+.m{padding:8px 10px;border-radius:10px;margin:6px 0;max-width:85%;border:1px solid #8886;white-space:pre-wrap}.customer{margin-left:auto;background:#25d36633}
+.r{padding:8px;border-bottom:1px solid #8884;cursor:pointer}input,button,select{font:inherit;padding:6px}</style>
+<h2>Dellivery NDR Rescue</h2><div id="top"><input id="tok" type="password" placeholder="Ops token"> <input id="awb" placeholder="AWB"> <button id="go">Start</button>
+<select id="f"><option value="">All<option>open<option>resolved<option>needs_human<option>human<option>closed<option>opted_out</select><p id="kpi"></p></div>
+<main><section id="list"></section><section><div id="info"></div><div id="chat"></div><input id="text" placeholder="Message"> <button id="send">Send as customer</button> <button id="human">Send as agent / take over</button></section></main>
+<script>
+const $=i=>document.getElementById(i);let cur=new URLSearchParams(location.search).get('c'),solo=!!cur,rows=[];
+if(solo)['top','list','human','info'].forEach(i=>$(i).hidden=true);
+async function api(u,body){const r=await fetch(u,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-Ops-Token':encodeURIComponent($('tok').value)},body:body&&JSON.stringify(body)});if(!r.ok)throw Error((await r.json()).detail);return r.json()}
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+async function refresh(){try{
+ if(!solo&&$('tok').value){const d=await api('/api/ops?status='+$('f').value);rows=d.rows;$('kpi').textContent=Object.entries(d.metrics).map(([k,v])=>k+': '+v).join(' · ');
+  $('list').replaceChildren(...rows.map(c=>{const e=el('div','r',`${c.awb} · ${c.reason} · ${c.lang} · ${c.status} ${c.outcome||''}`);e.onclick=()=>{cur=c.id;refresh()};return e}))}
+ if(!cur)return;const m=(await api('/api/chat/'+cur)).messages;$('chat').replaceChildren(...m.map(x=>el('div','m '+x.from,x.text)));
+ const c=rows.find(x=>x.id===cur);if(c){const a=el('a','',' Open customer chat');a.href='/?c='+cur;a.target='_blank';
+  $('info').replaceChildren(el('b','',c.awb),a,el('pre','',c.timeline.map(e=>new Date(e.at*1000).toLocaleTimeString()+' '+e.kind).join('\n')))}
+}catch(e){$('kpi').textContent=e.message}}
+async function act(f){try{await f();$('text').value='';await refresh()}catch(e){alert(e.message)}}
+$('send').onclick=()=>act(()=>api('/api/chat/'+cur,{text:$('text').value}));
+$('human').onclick=()=>act(()=>api('/api/ops/'+cur+'/send',{text:$('text').value}));
+$('go').onclick=()=>act(async()=>{cur=(await api('/api/ops/start/'+$('awb').value.trim(),{})).id});
+$('f').onchange=refresh;setInterval(refresh,4000);refresh();
+</script>
