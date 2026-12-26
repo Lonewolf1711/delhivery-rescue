@@ -1,6 +1,6 @@
 """State machine: understand, propose, confirm, write. Code decides; the LLM never does."""
 import datetime as dt, hashlib, time
-from .replies import R
+from .replies import R, opener
 from .tms import TMSError, TMSUnavailable
 from .understand import understand, address, language
 
@@ -23,7 +23,8 @@ def new(cid, ndr):
          "phone": hashlib.sha256(str(cu.get("phone")).encode()).hexdigest(),
          "status": "open", "outcome": None, "pending": None, "day": None, "slot": None, "seq": 0,
          "tokens": 0, "reminded": False, "created": time.time(), "updated": time.time(), "timeline": []}
-    say(c, "hello")
+    text = opener(c["lang"], c["reason"]).format(name=c["name"], brand=c["brand"])
+    log(c, "agent", text)
     return c
 
 def propose(c, action, what, **data):
@@ -69,6 +70,8 @@ async def handle(c, text, tms):
     p = c["pending"]
     if intent == "yes" and p:
         return [await finish(c, tms, p["action"], p, "done", what=p["what"])]
+    if intent == "no" and not p and c["reason"] == "CUSTOMER_REFUSED":
+        return [propose(c, "rto", "return to seller / RTO")]
     if intent == "no":
         c["pending"] = None
         return [say(c, "ask_slot")]

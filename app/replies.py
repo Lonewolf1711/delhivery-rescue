@@ -31,3 +31,36 @@ R = {
  "தள்ளுபடி அல்லது பணத்திருப்பம் வழங்க முடியாது. புதிய டெலிவரியா, திருப்பி அனுப்பவா?",
  "அந்த நாள் இயலாது. அடுத்த 3 நாட்களில் ஒன்றை சொல்லுங்கள், ஞாயிறு தவிர.", "இன்னும் உறுதி செய்ய முடியவில்லை. எங்கள் குழு சரிபார்க்கும்."),
 }
+# Opening message per failure reason. Falls back to the generic "hello" for an unknown reason.
+_S = {"en": "Reply STOP to opt out.", "hinglish": "Band karne ke liye STOP likhein.",
+      "hi": "बंद करने के लिए STOP लिखें।", "ta": "நிறுத்த STOP அனுப்புங்கள்."}
+_O = {
+"en": {
+"CUSTOMER_NOT_REACHABLE": "Hi {name}, we tried to deliver your {brand} parcel but couldn't reach you. When should we try again? Tell us a day (up to 3 days ahead, not Sunday) and morning, afternoon or evening.",
+"ADDRESS_ISSUE": "Hi {name}, we couldn't find the address for your {brand} parcel. Please send the house number, street, a landmark and the 6-digit pincode.",
+"FUTURE_DELIVERY_REQUESTED": "Hi {name}, your {brand} parcel was kept for a later date. Which day (up to 3 days ahead, not Sunday) and time (morning, afternoon or evening) works for you?",
+"CUSTOMER_REFUSED": "Hi {name}, your {brand} parcel was refused at delivery. Would you still like to receive it? If yes, tell us a day and time. If not, say so and we will return it.",
+"COD_NOT_READY": "Hi {name}, your {brand} parcel wasn't delivered because cash wasn't ready. You can pay online instead, or tell us a day and time for a new attempt."},
+"hinglish": {
+"CUSTOMER_NOT_REACHABLE": "Namaste {name}, aapka {brand} parcel dene aaye par aap se baat nahi ho paayi. Dobara kab aayein? Din (agle 3 din, Sunday nahi) aur subah/dopahar/shaam batayein.",
+"ADDRESS_ISSUE": "Namaste {name}, aapke {brand} parcel ka address nahi mil paya. Ghar number, gali, landmark aur 6-digit pincode bhejein.",
+"FUTURE_DELIVERY_REQUESTED": "Namaste {name}, aapka {brand} parcel baad ki date ke liye rakha gaya hai. Kaun sa din (agle 3 din, Sunday nahi) aur kab: subah, dopahar ya shaam?",
+"CUSTOMER_REFUSED": "Namaste {name}, aapne {brand} parcel lene se mana kiya tha. Kya aap ab bhi lena chahte hain? Haan to din aur time batayein, nahi to hum return kar denge.",
+"COD_NOT_READY": "Namaste {name}, cash ready na hone se aapka {brand} parcel deliver nahi hua. Aap online pay kar sakte hain, ya naya din aur time batayein."},
+"hi": {
+"CUSTOMER_NOT_REACHABLE": "नमस्ते {name}, आपका {brand} पार्सल देने आए पर आपसे बात नहीं हो पाई। दोबारा कब आएं? दिन (अगले 3 दिन, रविवार नहीं) और सुबह/दोपहर/शाम बताएं।",
+"ADDRESS_ISSUE": "नमस्ते {name}, आपके {brand} पार्सल का पता नहीं मिल पाया। मकान नंबर, गली, लैंडमार्क और 6 अंकों का पिनकोड भेजें।",
+"FUTURE_DELIVERY_REQUESTED": "नमस्ते {name}, आपका {brand} पार्सल बाद की तारीख के लिए रखा गया है। कौन सा दिन (अगले 3 दिन, रविवार नहीं) और कब: सुबह, दोपहर या शाम?",
+"CUSTOMER_REFUSED": "नमस्ते {name}, आपने {brand} पार्सल लेने से मना किया था। क्या आप अब भी लेना चाहते हैं? हाँ तो दिन और समय बताएं, नहीं तो हम इसे वापस भेज देंगे।",
+"COD_NOT_READY": "नमस्ते {name}, नकद तैयार न होने से आपका {brand} पार्सल डिलीवर नहीं हुआ। आप ऑनलाइन भुगतान कर सकते हैं, या नया दिन और समय बताएं।"},
+"ta": {
+"CUSTOMER_NOT_REACHABLE": "வணக்கம் {name}, உங்கள் {brand} பார்சலை வழங்க வந்தோம், ஆனால் உங்களை தொடர்பு கொள்ள முடியவில்லை. எப்போது மீண்டும் வரலாம்? நாள் (அடுத்த 3 நாட்கள், ஞாயிறு தவிர) மற்றும் காலை/மதியம்/மாலை சொல்லுங்கள்.",
+"ADDRESS_ISSUE": "வணக்கம் {name}, உங்கள் {brand} பார்சலுக்கான முகவரியை கண்டுபிடிக்க முடியவில்லை. வீட்டு எண், தெரு, அடையாளம் மற்றும் 6 இலக்க பின்கோடு அனுப்புங்கள்.",
+"FUTURE_DELIVERY_REQUESTED": "வணக்கம் {name}, உங்கள் {brand} பார்சல் பிந்தைய தேதிக்கு வைக்கப்பட்டுள்ளது. எந்த நாள் (அடுத்த 3 நாட்கள், ஞாயிறு தவிர), எந்த நேரம்: காலை, மதியம், மாலை?",
+"CUSTOMER_REFUSED": "வணக்கம் {name}, உங்கள் {brand} பார்சலை வாங்க மறுத்தீர்கள். இன்னும் பெற விரும்புகிறீர்களா? ஆம் என்றால் நாள் மற்றும் நேரம் சொல்லுங்கள், இல்லையென்றால் திருப்பி அனுப்புவோம்.",
+"COD_NOT_READY": "வணக்கம் {name}, பணம் தயாராக இல்லாததால் உங்கள் {brand} பார்சல் வழங்கப்படவில்லை. ஆன்லைனில் செலுத்தலாம், அல்லது புதிய நாள் மற்றும் நேரம் சொல்லுங்கள்."},
+}
+
+def opener(lang, reason):
+    text = _O.get(lang, {}).get(reason)
+    return f"{text} {_S[lang]}" if text else R[lang]["hello"]

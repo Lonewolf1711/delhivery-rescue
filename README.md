@@ -19,7 +19,7 @@ Settings are listed in `.env.example` (the app reads environment variables, not 
 
 Copy the pilot pack's sample file into `data/` (git-ignored).
 
-Sample score: 299/300 offline with a fake TMS. The rules were tuned on these same samples, so expect lower accuracy on unseen conversations.
+Sample score: 300/300 offline with a fake TMS. The rules were tuned on these same samples, so expect lower accuracy on unseen conversations.
 
 ## Deploy
 Use the Dockerfile on any container host with a persistent disk, running one instance (rate limits and locks are in memory). After a restart, conversations started by the eval hook lose their key.
